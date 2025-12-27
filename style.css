@@ -1,0 +1,461 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+  text-decoration: none;
+}
+body {
+  background-color: #000000;
+} 
+
+header {
+  background-color: #000;
+  border-bottom: 1px solid #afafaf93;
+  z-index: 1000;
+}
+header nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 85%;
+  margin: auto;
+  height: 80px;
+}
+header nav .logo {
+  color: #fff;
+  font-size: 30px;
+  font-weight: bolder;
+}
+header nav .logo span {
+  color: #08d665;
+}
+header nav .links {
+  display: flex;
+}
+header nav .links li {
+  position: relative;
+  margin: 0 25px;
+  height: 80px;
+  line-height: 80px;
+  list-style: none;
+}
+header nav .links li a {
+  color: #c8c6c6;
+  font-size: 17px;
+}
+header nav .links li::after {
+  position: absolute;
+  content: '';
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #08d665;
+  transition: 0.3s;
+}
+header nav .links li:hover::after {
+  width: 100%;
+}
+header nav .social-links a i {
+  color: #08d665;
+  font-size: 24px;
+  margin-left: 15px;
+}
+header nav .social-links a i:hover {
+  color: #fff;
+}
+
+/* ====== HERO ====== */
+.hero-sec .contanier {
+  width: 85%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 50px 0;
+}
+.hero-sec .div-text {
+  width: 50%;
+  min-width: 300px;
+}
+.hero-sec .div-text h1 {
+  color: #fff;
+  font-size: 60px;
+  margin-top: 50px;
+}
+.hero-sec .div-text span {
+  font-size: 40px;
+  color: #00ff66;
+}
+.hero-sec .div-text p {
+  color: #c8c6c6;
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 20px 0;
+}
+.hero-sec .div-text .btn {
+  color: #fff;
+  border: 1px solid #08d665;
+  background-color: #08d665;
+  padding: 12px 40px;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+.hero-sec .div-text .btn:hover {
+  background: transparent;
+}
+.profile-pic {
+  width: 100%;
+  max-width: 450px;   
+  height: auto;
+  border-radius: 20%;
+  object-fit: cover;
+  border: 4px solid #00ff66;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* About Section */
+.title {
+  color: #c8c6c6;
+  margin-left: 125px;
+  font-size: 32px;
+  margin-top: 20px;
+}
+#about {
+  background: #000;
+  padding: 40px 20px;
+}
+#about .container {
+  max-width: 1100px;
+  margin: auto;
+
+}
+#about hr {
+  width: 100px;
+  height: 3px;
+  background-color: #08d665;
+  border: none;
+  margin: 10px auto 30px;
+}
+#about .about-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+}
+#about .about-content .col-1 h3 {
+  font-size: 35px;
+  color: #00ff66;
+  margin-bottom: 20px;
+
+}
+#about .about-content .col-1 p,
+#about .about-content .col-2 p {
+  color: #c8c6c6;
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  font-family: 'Cairo', sans-serif;
+  box-shadow: none;
+  font-weight: 700;
+
+}
+#about .about-content .col-2 p {
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
+}
+
+#about .about-content .col-1 p {
+  font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+
+}
+/* Cards or general content */
+.content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+.cards {
+  background-color: #050505;
+  width: 21.25em;
+  box-shadow: 0 5px 25px rgb(112, 112, 112);
+  border-radius: 10px;
+  padding: 25px;
+  flex: 1 1 250px;
+}
+
+/* Social Links */
+.social-links a {
+  color:#00ff66;
+  font-size: 34px;
+  margin-left: 47px;
+  margin-top: -23px;
+}
+.social-links a i:hover {
+  color: #fff;
+}
+
+/* Menu Toggle */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 1024px) {
+  #about .about-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-sec .contanier {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero-sec .div-text {
+    width: 100%;
+  }
+  .profile-pic {
+    margin-top: 40px;
+  }
+  
+  header nav .links {
+    display: none;
+    flex-direction: column;
+    background: #000;
+    position: absolute;
+    top: 80px;
+    right: 0;
+    width: 200px;
+    text-align: right;
+    padding: 15px;
+  }
+  header nav .links.active {
+    display: flex;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  header nav .social-links {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-sec .div-text h1 {
+    font-size: 35px;
+  }
+  .hero-sec .div-text span {
+    font-size: 25px;
+  }
+  .hero-sec .div-text p {
+    font-size: 16px;
+  }
+  #about .about-content .col-1 h3 {
+    font-size: 28px;
+  }
+  #about .about-content .col-1 p,
+  #about .about-content .col-2 p {
+    font-size: 16px;
+  }
+}
+
+
+#skills {
+    background-color: var(--primary-color);
+    padding: 60px 0;
+}
+
+#skills h2 {
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    text-align: center;
+}
+
+#skills .skills-content {
+    margin-top: 2rem;
+    background-color: #0f272d;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+/* الشبكة */
+#skills .row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 أعمدة للشاشات الكبيرة */
+    gap: 25px;
+}
+
+/* الكارد */
+#skills .item {
+    background-color: #111;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+#skills .item img {
+    max-width: 80px;
+    margin-bottom: 15px;
+}
+
+#skills .item h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 10px;
+    font-family: 'Cairo', sans-serif;
+}
+
+#skills .item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,255,170,0.3);
+}
+
+/* ====== Responsive للموبايل فقط ====== */
+@media (max-width: 480px) {
+    #skills .row {
+        grid-template-columns: repeat(2, 1fr); /* اثنين اثنين على الموبايل */
+    }
+    #skills .item {
+        margin: 10px auto;
+    }
+}
+#skills .skills-content {
+    margin-top: 2rem;
+    background-color: #000000;
+    padding: 20px;
+    border-radius: 12px;
+    border: 3px solid #00ff66; /* الحواف الخضراء */
+}
+
+/* ====== CONTACT START ====== */
+#contact {
+    padding: 4rem 0;
+    background-color: #0000000c; /* خلفية خفيفة */
+}
+
+#contact h2 {
+    text-align: center;
+    font-size: 38px;
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 1px;
+        font-family: 'Cairo', sans-serif;
+
+}
+
+/* الحاوية الرئيسية */
+#contact .row {
+    margin-top: 4rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* عمودين للشاشات الكبيرة */
+    background: #000000;
+    box-shadow: 3px 3px 20px rgba(0, 0, 0, 0.2);
+    gap: 2rem; /* المسافة بين الصورة والفورم */
+    align-items: center; /* تمركز عمودي للصورة والفورم */
+    padding: 2rem; /* مسافة داخلية حول المحتوى */
+    border-radius: 12px; /* حواف دائرية لطيفة */
+}
+
+/* الصورة */
+#contact .row img {
+    width: 100%;
+    max-width: 400px; /* حجم أقصى للصورة */
+    justify-self: center; /* تمركز الصورة داخل العمود */
+    border-radius: 10px; /* حواف دائرية للصورة */
+}
+
+/* الفورم */
+#contact form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* مسافة بين الحقول */
+}
+
+#contact form input,
+#contact form textarea {
+    padding: 0.8rem;
+    border: 1px solid #000000;
+    border-radius: 5px;
+    font-size: 16px;
+    width: 100%;
+}
+
+#contact form button {
+    padding: 0.8rem;
+    background-color: #459d2d;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+#contact form button:hover {
+    background-color: #000; /* لون عند Hover */
+}
+
+/* Responsive للموبايل */
+@media (max-width: 768px) {
+    #contact .row {
+        grid-template-columns: 1fr; /* عمود واحد على الموبايل */
+        text-align: center;
+    }
+
+    #contact .row img {
+        margin: 0 auto;
+        max-width: 300px;
+    }
+
+    #contact form {
+        width: 100%;
+    }
+}
+
+/* ====== تعديل Inputs و Textarea ====== */
+#contact form input,
+#contact form textarea {
+    padding: 0.8rem 1rem;          /* مساحة داخلية أكبر */
+    border: 2px solid #00ff66;     /* حواف خضراء */
+    border-radius: 12px;           /* حواف دائرية */
+    font-size: 16px;
+    width: 100%;
+    background-color: #111;        /* خلفية داكنة للنص */
+    color: #fff;                   /* نص أبيض */
+    transition: 0.3s;
+    outline: none;                 /* إزالة الخط الافتراضي عند التركيز */
+}
+
+#contact form input:focus,
+#contact form textarea:focus {
+    border-color: #15a076;         /* تغير لون الحواف عند التركيز */
+    box-shadow: 0 0 10px rgba(0, 255, 170, 0.3);
+    background-color: #1a1a1a;    /* خلفية أكثر وضوحًا عند التركيز */
+}
+
+.social-links {
+  margin-left: 30px;
+  margin-top: 30px;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #111;
+  color: #bbb;
+  font-size: 14px;
+}
+ 
